@@ -41,3 +41,19 @@ def get_jobs_by_status(db_path, status):
     finally:
         if conn is not None:
             conn.close()
+
+def save_job_results_batch(db_path, results):
+    if not results:
+        return
+    conn = None
+    try:
+        init_db(db_path)
+        with sqlite3.connect(db_path) as conn:
+            conn.executemany(insertaql, results)
+        return len(results)
+    except sqlite3.IntegrityError as e:
+        print(f"IntegrityError: {e}")
+        raise
+    finally:
+        if conn is not None:
+            conn.close()

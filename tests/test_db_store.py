@@ -1,7 +1,7 @@
 import pytest
 import sqlite3
 from pathlib import Path
-from src.db_store import init_db,save_job_result,get_jobs_by_status
+from src.db_store import init_db,save_job_result,get_jobs_by_status,save_job_results_batch
 
 
 def test_init_and_save_query(tmp_path):
@@ -37,3 +37,30 @@ def test_invalid_data_raises_error(tmp_path):
     with pytest.raises(sqlite3.IntegrityError):
         save_job_result(db_path=db_path,job_id="job_009",status="success",returncode=1,duration=-1.0)
 
+
+def test_save_job_results_batch(tmp_path):
+    db_path = tmp_path / "test.db"
+    init_db(db_path)
+    results = [
+        ("job_001", "success", 0, 0.5),
+        ("job_002", "failed", 1, 1.2),
+        ("job_003", "timeout", None, 0.8)
+    ]
+    saved_count = save_job_results_batch(db_path, results)
+    assert saved_count == 3
+
+    results_with_invalid_data = [
+        ("job_004", "success", 0, 0.5),
+        ("job_005", "failed", 1, -1.0),  # Invalid duration
+        ("job_006", "timeout", None, 0.8)
+    ]
+    with pytest.raises(sqlite3.IntegrityError):
+        save_job_results_batch(db_path, results_with_invalid_data)
+
+    with sqlite3.connect(db_path) as conn:
+        cursor = conn.execute("SELECT * FROM job")
+        assert save_job_results_batch(db_path, results_with_invalid_data) == 0
+
+    results_edge_cases = []
+    saved_count_edge_cases = save_job_results_batch(db_path, results_edge_cases)
+    assert saved_count_edge_cases == 0
