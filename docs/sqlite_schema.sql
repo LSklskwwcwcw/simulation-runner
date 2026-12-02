@@ -7,3 +7,5 @@ CREATE TABLE IF NOT EXISTS job (
     timed_out  INTEGER NOT NULL CHECK (timed_out IN (0, 1)),
     duration   REAL    NOT NULL CHECK (duration >= 0)
 );
+
+
