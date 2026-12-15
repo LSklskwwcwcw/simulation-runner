@@ -133,3 +133,15 @@ def get_job_state(db_path, job_id):
     finally:
         if conn is not None:
             conn.close()
+
+def get_jobs_by_state(db_path, status):
+    conn = None
+    try:
+        with sqlite3.connect(db_path) as conn:
+            conn.row_factory = sqlite3.Row
+            cursor = conn.execute("SELECT job_id, status, returncode, duration FROM job_states WHERE status = ?", (status,))
+            rows = cursor.fetchall()
+            return [dict(row) for row in rows]
+    finally:
+        if conn is not None:
+            conn.close()
