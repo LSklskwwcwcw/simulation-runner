@@ -1,0 +1,13 @@
+job_id,status,duration_s,rmse
+J001,success,12.5,0.12
+J002,success,15.2,0.08
+J003,failed,3.1,
+J004,success,,0.15
+J005,success,-2.0,0.10
+J006,timeout,60.0,
+J007,success,18.3,bad
+J002,success,15.2,0.08
+J008, SUCCESS ,11.4,0.09
+J009,unknown,8.2,0.20
+J010,success,20.1,0.00
+J011,success,14.0,0.11
