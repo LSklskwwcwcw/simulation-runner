@@ -1,0 +1,13 @@
+job_id,solver,load,status,duration_s,rmse
+J001,A,normal,success,10,0.10
+J002,A,normal,success,12,0.12
+J003,A,normal,success,14,0.14
+J004,A,normal,failed,4,
+J005,A,high,success,30,0.30
+J006,A,high,timeout,60,
+J007,B,normal,success,8,0.08
+J008,B,normal,failed,3,
+J009,B,high,success,20,0.20
+J010,B,high,success,22,0.22
+J011,B,high,success,24,0.24
+J012,B,high,success,26,0.26
