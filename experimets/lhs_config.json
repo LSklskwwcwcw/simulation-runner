@@ -1,0 +1,14 @@
+{
+  "bounds": {
+    "parameter_a": [0.1, 1.0],
+    "parameter_b": [10.0, 100.0],
+    "parameter_c": [0.01, 0.05],
+    "parameter_d": [100.0, 500.0],
+    "parameter_e": [0.2, 0.8]
+  },
+  "n_samples": 200,
+  "seed": 42,
+  "control_seed": 123,
+  "csv_output_path": "outputs/lhs_samples.csv",
+  "plot_output_path": "outputs/lhs_projection.png"
+}
